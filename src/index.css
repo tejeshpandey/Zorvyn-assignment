@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== Design Tokens ===== */
+
+:root {
+    --color-surface: #ffffff;
+    --color-surface-alt: #f8fafc;
+    --color-border: #e2e8f0;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #64748b;
+    --color-accent: #6366f1;
+    --color-accent-light: #e0e7ff;
+    --color-income: #10b981;
+    --color-expense: #ef4444;
+    --color-warning: #f59e0b;
+}
+
+.dark {
+    --color-surface: #0f172a;
+    --color-surface-alt: #1e293b;
+    --color-border: #334155;
+    --color-text-primary: #f1f5f9;
+    --color-text-secondary: #94a3b8;
+    --color-accent: #818cf8;
+    --color-accent-light: #312e81;
+    --color-income: #34d399;
+    --color-expense: #f87171;
+    --color-warning: #fbbf24;
+}
+
+/* ===== Base ===== */
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+/* ===== Interaction Utilities ===== */
+
+/* Button hover: subtle bg shift */
+.btn-hover {
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.btn-hover:hover {
+    filter: brightness(0.95);
+}
+
+.btn-hover:active {
+    transform: scale(0.97);
+}
+
+/* Table row hover */
+.row-hover {
+    transition: background-color 0.15s ease;
+}
+
+.row-hover:hover {
+    background-color: var(--color-surface-alt);
+}
+
+/* Focus ring — accessible */
+.focus-ring:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Smooth color transitions (for theme toggle) */
+.theme-transition,
+.theme-transition * {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* ===== Scrollbar (subtle) ===== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+}
